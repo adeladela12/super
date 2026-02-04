@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<title>Pizza Time 🍕</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(#ffb347,#ffcc33);
+  font-family:Arial;
+}
+
+.card{
+  background:white;
+  padding:40px;
+  border-radius:25px;
+  text-align:center;
+  width:350px;
+  animation:pop 0.8s;
+  z-index:2;
+}
+
+@keyframes pop{
+  from{transform:scale(0)}
+  to{transform:scale(1)}
+}
+
+h1{
+  color:#e65100;
+}
+
+.buttons{
+  position:relative;
+  height:90px;
+}
+
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:20px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+#yes{
+  background:#ff8f00;
+  color:white;
+}
+
+#no{
+  position:absolute;
+  background:#ffe0b2;
+}
+
+#result{
+  display:none;
+}
+
+img{
+  width:200px;
+  margin-top:20px;
+}
+
+/* falling pizza */
+.pizza{
+  position:absolute;
+  animation:fall linear forwards;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-happyrock.mp3">
+</audio>
+
+<div class="card" id="main">
+<h1>Do na blesh pica?🥰🍕</h1>
+
+<div class="buttons">
+<button id="yes">Yes</button>
+<button id="no">No</button>
+</div>
+<p style ="front-size:12px">Zgjidh yes ose no pa problem</p>
+</div>
+
+<div class="card" id="result">
+<h1>YAYYY 🍕🔥</h1>
+<img src="love.png">
+</div>
+
+<script>
+const no=document.getElementById("no");
+const yes=document.getElementById("yes");
+const main=document.getElementById("main");
+const result=document.getElementById("result");
+const music=document.getElementById("music");
+
+function moveNo(){
+  no.style.left=Math.random()*250+"px";
+  no.style.top=Math.random()*120+"px";
+}
+
+// PC + Mobile
+no.addEventListener("mouseover",moveNo);
+no.addEventListener("touchstart",moveNo);
+no.addEventListener("click",moveNo);
+
+// YES
+yes.addEventListener("click",()=>{
+  main.style.display="none";
+  result.style.display="block";
+  music.play();
+});
+
+// falling pizza slices
+setInterval(()=>{
+  const p=document.createElement("div");
+  p.className="pizza";
+  p.innerHTML="🍕";
+  p.style.left=Math.random()*100+"vw";
+  p.style.fontSize=Math.random()*20+20+"px";
+  p.style.animationDuration=Math.random()*3+2+"s";
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),5000);
+},300);
+</script>
+
+</body>
+</html>
